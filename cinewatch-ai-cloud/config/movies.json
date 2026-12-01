@@ -1,0 +1,15 @@
+[
+  {
+    "id": "avengers-doomsday-bangalore",
+    "movie": "Avengers: Doomsday",
+    "city": "Bengaluru",
+    "platforms": [
+      "BookMyShow",
+      "District"
+    ],
+    "date": "YYYY-MM-DD",
+    "time_from": "00:01",
+    "time_to": "01:00",
+    "enabled": true
+  }
+]
