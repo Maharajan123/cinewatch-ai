@@ -11,8 +11,18 @@ button.addEventListener("click",async()=>{
   if(await Notification.requestPermission()!=="granted")throw Error("Notification permission was not granted.");
   const app=initializeApp(firebaseConfig),auth=getAuth(app),user=(await signInAnonymously(auth)).user;
   if(!(await isSupported()))throw Error("Firebase Messaging is not supported in this browser.");
-  const registration=await navigator.serviceWorker.register("./firebase-messaging-sw.js");
-  const token=await getToken(getMessaging(app),{vapidKey:vapidPublicKey,serviceWorkerRegistration:registration});
+await navigator.serviceWorker.register("./firebase-messaging-sw.js");
+
+const registration = await navigator.serviceWorker.ready;
+
+if (!registration.active) {
+  throw new Error("Service Worker is not active. Please reload and try again.");
+}
+
+const token = await getToken(getMessaging(app), {
+  vapidKey: vapidPublicKey,
+  serviceWorkerRegistration: registration
+});
   if(!token)throw Error("Could not obtain an FCM token.");
   const id=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token)).then(b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""));
   await setDoc(doc(getFirestore(app),"pushTokens",id),{token,uid:user.uid,platform:"web",updatedAt:serverTimestamp()});
