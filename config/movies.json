@@ -7,9 +7,22 @@
       "BookMyShow",
       "District"
     ],
-    "date": "YYYY-MM-DD",
+    "date": "2026-12-17",
     "time_from": "00:01",
-    "time_to": "01:00",
+    "time_to": "06:00",
+    "enabled": true
+  },
+  {
+    "id": "avengers-doomsday-trivandrum",
+    "movie": "Avengers: Doomsday",
+    "city": "Trivandrum",
+    "platforms": [
+      "BookMyShow",
+      "District"
+    ],
+    "date": "2026-12-17",
+    "time_from": "00:01",
+    "time_to": "12:00",
     "enabled": true
   }
 ]
